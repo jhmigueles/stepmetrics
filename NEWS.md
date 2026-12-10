@@ -28,6 +28,11 @@ each one will come in its own branch.
   original Shimmer script (MIT licence), with the revised (Maylor et al.
   2022) and original (Rowlands et al. 2022) parameter sets. Tests check that
   it selects the same steps as the original script.
+- SDT, Step Detection Threshold (`"sdt"`, Ducharme et al. 2021):
+  reimplemented from the publication, with the wrist (0.0359 g) and waist
+  (0.0267 g) thresholds. Butterworth filtering and `filtfilt()` are
+  implemented in base R (same coefficients as `signal::butter()` and scipy),
+  so no new dependency is needed.
 - 'GGIRread' and 'data.table' added to Imports; 'read.gt3x' and 'unisensR' in
   Suggests (needed only for those formats); 'GGIR' in Suggests (for tests).
 
