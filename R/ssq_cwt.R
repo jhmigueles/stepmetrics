@@ -4,7 +4,7 @@
 # squeezing = "sum", maprange = "peak", difftype = "trig", flipud = TRUE,
 # L1 normalisation). Needed by the Oak method, which was designed on top of
 # that function. Ported from ssqueezepy (MIT licence, Copyright (c) 2020
-# OverLordGoldDragon); ssqueezepy computes in single precision and this port
+# John Muradeli); ssqueezepy computes in single precision and this port
 # in double precision, so values agree to about 1e-5 in relative terms.
 
 # Generalized Morse wavelet, order 0, L1 ("bandpass") normalisation.
