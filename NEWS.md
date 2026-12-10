@@ -33,6 +33,13 @@ each one will come in its own branch.
   (0.0267 g) thresholds. Butterworth filtering and `filtfilt()` are
   implemented in base R (same coefficients as `signal::butter()` and scipy),
   so no new dependency is needed.
+- Oak (`"oak"`, Straczkiewicz et al. 2023): port of `forest.oak`
+  (BSD 3-Clause) including the synchrosqueezed wavelet transform of
+  'ssqueezepy' (MIT) it depends on, in base R. Tests check that the cadence
+  of every second equals that of the Python implementation. Oak estimates
+  cadence per second, so steps are placed at that rate within each second
+  of walking; long recordings are processed in blocks of 10 min
+  (`block_s`).
 - 'GGIRread' and 'data.table' added to Imports; 'read.gt3x' and 'unisensR' in
   Suggests (needed only for those formats); 'GGIR' in Suggests (for tests).
 

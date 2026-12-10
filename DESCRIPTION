@@ -10,7 +10,11 @@ Authors@R: c(
            comment = "Funding and data support"),
     person("University of Alabama", "", role = "fnd"),
     person("Shimmer", role = "cph",
-           comment = "Original Verisense step-detection code (MIT)"))
+           comment = "Original Verisense step-detection code (MIT)"),
+    person("onnela-lab", role = "cph",
+           comment = "Original Oak code in Python package forest (BSD 3-Clause)"),
+    person("John", "Muradeli", role = "cph",
+           comment = "Original synchrosqueezing code in Python package ssqueezepy (MIT)"))
 Description: Open-source implementations of step-detection algorithms for raw
     accelerometer and gyroscope data, and functions to calculate step- and
     cadence-based metrics from them or from step counts of other devices.
