@@ -42,3 +42,27 @@ make_impacts = function(step_times, duration, sf = 50, t0 = 1792390000) {
 }
 
 testdata = function(name) testthat::test_path("testdata", name)
+
+# Synthetic walking: gravity on z plus a periodic impact at `cadence`
+# (steps/min) of amplitude `amp` g during the bouts, Gaussian noise of sd
+# `noise` g, and rest between bouts. bouts: data.frame(start, end) in s.
+make_walking = function(duration, bouts, cadence = 110, amp = 0.6,
+                        noise = 0.02, sf = 15, seed = 1, t0 = 1792390000) {
+  set.seed(seed)
+  tt = (seq_len(round(duration * sf)) - 1) / sf
+  z = rep(1, length(tt))
+  step_times = numeric(0)
+  for (b in seq_len(nrow(bouts))) {
+    s = seq(bouts$start[b], bouts$end[b], by = 60 / cadence)
+    step_times = c(step_times, s)
+    for (st in s) z = z + amp * exp(-((tt - st) / 0.06)^2)
+  }
+  d = data.frame(time = t0 + tt,
+                 x = stats::rnorm(length(tt), 0, noise),
+                 y = stats::rnorm(length(tt), 0, noise),
+                 z = z + stats::rnorm(length(tt), 0, noise))
+  attr(d, "steps") = t0 + step_times
+  d
+}
+
+reference_script = function(name) testthat::test_path("reference", name)

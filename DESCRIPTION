@@ -8,7 +8,9 @@ Authors@R: c(
            role = c("aut", "cre")),
     person("Elroy J", "Aguiar", role = "fnd", 
            comment = "Funding and data support"),
-    person("University of Alabama", "", role = "fnd"))
+    person("University of Alabama", "", role = "fnd"),
+    person("Shimmer", role = "cph",
+           comment = "Original Verisense step-detection code (MIT)"))
 Description: Open-source implementations of step-detection algorithms for raw
     accelerometer and gyroscope data, and functions to calculate step- and
     cadence-based metrics from them or from step counts of other devices.

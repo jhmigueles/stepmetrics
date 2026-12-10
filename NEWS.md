@@ -21,6 +21,13 @@ each one will come in its own branch.
   `step.metrics()` with any algorithm.
 - `benchmark_steps()`: one-to-one matching against a reference (e.g. video),
   with sensitivity, precision, F1 and count error, overall or per segment.
+- Methods shipped with the package register themselves when it is loaded
+  (`R/zzz.R`); methods designed for a given rate resample the data to it
+  with linear interpolation, as GGIR does.
+- Verisense (`"verisense_revised"`, `"verisense_original"`): port of the
+  original Shimmer script (MIT licence), with the revised (Maylor et al.
+  2022) and original (Rowlands et al. 2022) parameter sets. Tests check that
+  it selects the same steps as the original script.
 - 'GGIRread' and 'data.table' added to Imports; 'read.gt3x' and 'unisensR' in
   Suggests (needed only for those formats); 'GGIR' in Suggests (for tests).
 
